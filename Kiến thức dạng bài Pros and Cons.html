@@ -1,0 +1,760 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Kiến thức dạng bài Pros and Cons</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: a deep-blue title band above one centred reading column; one screen at a time (start, question, result). */
+:root {
+  --navy: #0B2A5B;
+  --on-navy: #FFFFFF;
+  --bg: #F2F5FA;
+  --surface: #FFFFFF;
+  --ink: #0E1A33;
+  --muted: #55627C;
+  --line: #CCD6E6;
+  --head: #0B2A5B;
+  --accent: #0B2A5B;
+  --accent-hover: #123B7C;
+  --on-accent: #FFFFFF;
+  --pick: #E5ECF8;
+  --ok-text: #16703E;
+  --ok-solid: #16703E;
+  --ok-bg: #E0F3E7;
+  --bad-text: #B3261E;
+  --bad-solid: #B3261E;
+  --bad-bg: #FBE5E3;
+  --font: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --fs: 23px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0A1224;
+    --surface: #12203F;
+    --ink: #E8EDF7;
+    --muted: #A5B2CB;
+    --line: #2B3C62;
+    --head: #A9C1F3;
+    --accent: #3866C4;
+    --accent-hover: #4A78D6;
+    --pick: #1B2D55;
+    --ok-text: #72D69D;
+    --ok-solid: #2A9A60;
+    --ok-bg: #12392A;
+    --bad-text: #FF9D95;
+    --bad-solid: #D4463D;
+    --bad-bg: #4A1E1B;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0A1224;
+  --surface: #12203F;
+  --ink: #E8EDF7;
+  --muted: #A5B2CB;
+  --line: #2B3C62;
+  --head: #A9C1F3;
+  --accent: #3866C4;
+  --accent-hover: #4A78D6;
+  --pick: #1B2D55;
+  --ok-text: #72D69D;
+  --ok-solid: #2A9A60;
+  --ok-bg: #12392A;
+  --bad-text: #FF9D95;
+  --bad-solid: #D4463D;
+  --bad-bg: #4A1E1B;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--fs);
+  line-height: 1.5;
+}
+.wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.band { background: var(--navy); color: var(--on-navy); padding-block: 26px; }
+.band h1 {
+  margin: 0;
+  font-size: 1.3em;
+  font-weight: 700;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+main.wrap { padding-block: 44px 72px; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 40px;
+}
+.card h2 { margin: 0 0 16px; font-size: 1.15em; font-weight: 700; color: var(--head); text-wrap: balance; }
+.lead { margin: 0 0 32px; color: var(--muted); }
+
+label.field { display: block; margin-bottom: 10px; font-weight: 600; }
+input[type="text"] {
+  display: block;
+  width: 100%;
+  margin-bottom: 28px;
+  padding: 14px 18px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: 6px;
+}
+input[type="text"]::placeholder { color: var(--muted); opacity: .8; }
+input[type="text"]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-color: var(--accent); }
+
+.btn {
+  font: inherit;
+  font-weight: 600;
+  padding: 14px 34px;
+  color: var(--on-accent);
+  background: var(--accent);
+  border: 2px solid var(--accent);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color .15s;
+}
+.btn:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn:focus-visible { outline: 3px solid var(--head); outline-offset: 3px; }
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+
+/* Question screen */
+.meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 24px; margin-bottom: 12px; }
+.counter { font-weight: 700; color: var(--head); font-variant-numeric: tabular-nums; }
+.who { font-size: .75em; color: var(--muted); min-width: 0; overflow-wrap: anywhere; }
+.bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin-bottom: 30px; }
+.bar > span { display: block; height: 100%; width: 0; background: var(--head); transition: width .25s; }
+.question { margin: 0 0 26px; font-size: 1em; font-weight: 600; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; }
+
+.options { display: grid; gap: 12px; }
+.opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+  padding: 14px 20px;
+  font: inherit;
+  text-align: left;
+  color: var(--ink);
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border-color .15s, background-color .15s;
+}
+.opt:hover:not(:disabled) { border-color: var(--head); background: var(--pick); }
+.opt:focus-visible { outline: 3px solid var(--head); outline-offset: 2px; }
+.opt:disabled { cursor: default; opacity: 1; color: var(--ink); }
+.letter {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  font-weight: 700;
+  color: var(--head);
+  background: var(--pick);
+  border-radius: 4px;
+}
+.txt { min-width: 0; padding-top: 5px; overflow-wrap: anywhere; }
+.tag { display: block; margin-top: 4px; font-size: .65em; font-weight: 600; letter-spacing: .02em; }
+.opt.is-correct { border-color: var(--ok-solid); background: var(--ok-bg); }
+.opt.is-correct .letter { background: var(--ok-solid); color: #fff; }
+.opt.is-correct .tag { color: var(--ok-text); }
+.opt.is-wrong { border-color: var(--bad-solid); background: var(--bad-bg); }
+.opt.is-wrong .letter { background: var(--bad-solid); color: #fff; }
+.opt.is-wrong .tag { color: var(--bad-text); }
+
+.feedback { margin-top: 26px; padding: 18px 22px; border: 2px solid var(--line); border-radius: 6px; }
+.feedback.ok { background: var(--ok-bg); border-color: var(--ok-solid); }
+.feedback.no { background: var(--bad-bg); border-color: var(--bad-solid); }
+.feedback .verdict { margin: 0; font-weight: 700; }
+.feedback.ok .verdict { color: var(--ok-text); }
+.feedback.no .verdict { color: var(--bad-text); }
+.feedback .why { margin: 10px 0 0; overflow-wrap: anywhere; }
+.actions { display: flex; justify-content: flex-end; margin-top: 28px; }
+
+/* Result screen */
+.who-label { margin: 0; font-size: .75em; color: var(--muted); }
+.who-name { margin: 0 0 28px; font-weight: 700; overflow-wrap: anywhere; }
+.score { margin: 0 0 14px; font-size: 1.45em; font-weight: 700; color: var(--head); font-variant-numeric: tabular-nums; }
+.result-bar { height: 10px; background: var(--line); border-radius: 5px; overflow: hidden; margin-bottom: 36px; }
+.result-bar > span { display: block; height: 100%; background: var(--head); }
+
+@media (max-width: 640px) {
+  .card { padding: 22px; }
+  main.wrap { padding-block: 28px 48px; }
+  .opt { padding: 12px 14px; gap: 12px; }
+  .letter { width: 38px; height: 38px; }
+  .actions .btn, #start-form .btn, #restart { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+</style>
+
+<header class="band">
+  <div class="wrap">
+    <h1>Kiến thức dạng bài Pros and Cons</h1>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- Start screen -->
+  <section class="card" id="screen-start" aria-labelledby="start-title">
+    <h2 id="start-title">Bắt đầu làm bài</h2>
+    <p class="lead">Bài kiểm tra gồm 30 câu trắc nghiệm về cách viết bài luận Pros and Cons trong IELTS Writing Task 2. Thứ tự câu hỏi được sắp xếp ngẫu nhiên mỗi lần làm bài.</p>
+    <form id="start-form" novalidate>
+      <label class="field" for="student-name">Họ và tên</label>
+      <input type="text" id="student-name" name="student-name" placeholder="Nhập họ và tên của bạn" autocomplete="name" maxlength="80">
+      <button type="submit" class="btn" id="start-btn" disabled>Bắt đầu</button>
+    </form>
+  </section>
+
+  <!-- Question screen -->
+  <section class="card" id="screen-quiz" hidden>
+    <div class="meta">
+      <span class="counter" id="counter"></span>
+      <span class="who" id="who"></span>
+    </div>
+    <div class="bar" aria-hidden="true"><span id="bar-fill"></span></div>
+    <h2 class="question" id="question"></h2>
+    <div class="options" id="options" role="group" aria-labelledby="question"></div>
+    <div class="feedback" id="feedback" role="status" hidden></div>
+    <div class="actions">
+      <button type="button" class="btn" id="next-btn" hidden>Câu tiếp theo</button>
+    </div>
+  </section>
+
+  <!-- Result screen -->
+  <section class="card" id="screen-result" aria-labelledby="result-title" hidden>
+    <h2 id="result-title">Kết quả bài làm</h2>
+    <p class="who-label">Học sinh</p>
+    <p class="who-name" id="result-name"></p>
+    <p class="score" id="result-score"></p>
+    <div class="result-bar" aria-hidden="true"><span id="result-fill"></span></div>
+    <button type="button" class="btn" id="restart">Làm lại</button>
+  </section>
+</main>
+
+<script id="quiz-data">
+// Each item: q = question, options = answers in A–D order, correct = index of the right option, explanation = shown after a wrong answer.
+const QUESTIONS = [
+  {
+    "q": "Khi đề bài IELTS Writing Task 2 hỏi \"What are the advantages and disadvantages of this trend?\", thí sinh CẦN làm gì?",
+    "options": [
+      "Đưa ra quan điểm cá nhân nghiêng về bên nào tốt hơn ở phần Mở bài.",
+      "Trình bày cân bằng cả hai mặt ưu và nhược điểm mà KHÔNG đưa ý kiến cá nhân nghiêng về bên nào.",
+      "Chỉ phân tích các ưu điểm và bỏ qua hoàn toàn nhược điểm.",
+      "Đưa ra các giải pháp khắc phục nhược điểm ở đoạn Thân bài 2."
+    ],
+    "correct": 1,
+    "explanation": "Dạng bài \"Advantages & Disadvantages\" thuần túy không yêu cầu đưa ra quan điểm cá nhân, thí sinh cần phân tích cân bằng 2 mặt."
+  },
+  {
+    "q": "Khi đề bài hỏi \"Do the advantages of this development outweigh the disadvantages?\", mở bài CẦN có thành phần nào?",
+    "options": [
+      "Chỉ paraphrase lại đề bài và không đưa ra định hướng bài viết.",
+      "Đưa ra danh sách các từ đồng nghĩa của \"advantages\" và \"disadvantages\".",
+      "Tóm tắt toàn bộ các ví dụ thực tế sẽ dùng trong bài.",
+      "Paraphrase đề bài và đưa ra Thesis Statement thể hiện rõ quan điểm cá nhân nghiêng về mặt nào hơn."
+    ],
+    "correct": 3,
+    "explanation": "Dạng \"Outweigh\" đòi hỏi Thesis Statement ở Mở bài phải trả lời trực tiếp xem mặt nào chiếm ưu thế hơn."
+  },
+  {
+    "q": "Cấu trúc tiêu chuẩn của một bài luận Pros and Cons gồm bao nhiêu đoạn văn?",
+    "options": [
+      "3 đoạn (Mở bài, Thân bài, Kết bài).",
+      "4 đoạn (Mở bài, Thân bài 1 - Pros, Thân bài 2 - Cons, Kết bài).",
+      "5 đoạn (Mở bài, Thân bài 1, Thân bài 2, Thân bài 3, Kết bài).",
+      "6 đoạn (Mở bài, 4 đoạn Thân bài, Kết bài)."
+    ],
+    "correct": 1,
+    "explanation": "Cấu trúc tiêu chuẩn là 4 đoạn: 1 Mở bài, 2 Thân bài (mỗi đoạn phân tích một mặt) và 1 Kết bài."
+  },
+  {
+    "q": "Trong dạng bài \"Do the benefits outweigh the drawbacks?\", quan điểm của tác giả nên xuất hiện ở những vị trí nào?",
+    "options": [
+      "Chỉ ở đoạn Thân bài 1.",
+      "Chỉ ở đoạn Thân bài 2.",
+      "Mở bài, Thân bài 2 (nơi phân tích mặt được đánh giá cao hơn) và Kết bài.",
+      "Không xuất hiện ở Mở bài mà chỉ xuất hiện ở Kết bài."
+    ],
+    "correct": 2,
+    "explanation": "Quan điểm cá nhân phải nhất quán xuyên suốt từ Mở bài, được đào sâu ở Thân bài 2 và khẳng định lại ở Kết bài."
+  },
+  {
+    "q": "Mô hình triển khai ý chính trong mỗi đoạn Thân bài chuẩn của bài luận Pros and Cons là gì?",
+    "options": [
+      "P-E-E (Point 1 - Explanation/Example, Point 2 - Explanation/Example).",
+      "C-P-S (Cause - Problem - Solution).",
+      "Opinion - Counter-argument - Refutation.",
+      "General Idea - Summary - Recommendation."
+    ],
+    "correct": 0,
+    "explanation": "Mô hình P-E-E (Point - Explanation - Example) giúp phát triển luận điểm chặt chẽ và mạch lạc."
+  },
+  {
+    "q": "Đề bài \"Is this a positive or negative development?\" thuộc loại câu hỏi nào?",
+    "options": [
+      "Dạng bài yêu cầu liệt kê nguyên nhân và hậu quả.",
+      "Dạng bài chỉ thảo luận hai mặt mà không cần chọn bên.",
+      "Dạng bài yêu cầu đánh giá mặt lợi/hại và đưa ra quan điểm cá nhân dứt khoát.",
+      "Dạng bài đưa ra giải pháp giải quyết vấn đề xã hội."
+    ],
+    "correct": 2,
+    "explanation": "Dạng \"Positive or Negative\" yêu cầu người viết thể hiện rõ đánh giá nghiêng về chiều hướng tích cực hay tiêu cực."
+  },
+  {
+    "q": "Nếu bạn cho rằng Ưu điểm (Pros) áp đảo Nhược điểm (Cons), thứ tự trình bày 2 đoạn Thân bài nên như thế nào?",
+    "options": [
+      "Thân bài 1 viết về Pros, Thân bài 2 viết về Cons.",
+      "Thân bài 1 và 2 đều viết về Pros, bỏ qua Cons.",
+      "Thân bài 1 viết về Nguyên nhân, Thân bài 2 viết về Pros.",
+      "Thân bài 1 viết về Cons, Thân bài 2 viết về Pros (kèm lập luận khẳng định tầm quan trọng của Pros)."
+    ],
+    "correct": 3,
+    "explanation": "Viết mặt bị đánh giá yếu hơn (Cons) ở Thân bài 1 và viết mặt áp đảo (Pros) ở Thân bài 2 giúp bài viết nhấn mạnh quan điểm."
+  },
+  {
+    "q": "Để mở đầu đoạn Thân bài 2 mang tính chất tương phản với Thân bài 1, cụm từ nối nào sau đây thích hợp nhất?",
+    "options": [
+      "Furthermore",
+      "In addition to this",
+      "On the other hand / Having said that",
+      "As a result"
+    ],
+    "correct": 2,
+    "explanation": "\"On the other hand\" hoặc \"Having said that\" dùng để chuyển hướng sang mặt đối lập."
+  },
+  {
+    "q": "Trong bài luận Task 2, ví dụ (Example) đưa vào đoạn Thân bài nhằm mục đích gì?",
+    "options": [
+      "Làm tăng độ dài bài viết để đạt đủ số từ mà không cần giải thích.",
+      "Thay thế hoàn toàn cho câu luận điểm (Topic sentence).",
+      "Liệt kê các số liệu thống kê cá nhân tự bịa ra.",
+      "Minh họa và làm rõ cho lý do/lập luận (Explanation) đã đưa ra trước đó."
+    ],
+    "correct": 3,
+    "explanation": "Ví dụ dùng để minh họa và làm rõ lập luận, hỗ trợ tăng tính thuyết phục cho lý do trước đó."
+  },
+  {
+    "q": "Khi viết bài Pros and Cons không có ý kiến cá nhân (Balanced essay), thí sinh NÊN tránh cách viết nào?",
+    "options": [
+      "\"In my personal view, I strongly believe that...\"",
+      "\"There are several clear merits associated with this trend.\"",
+      "\"One major benefit of this development is...\"",
+      "\"It is often argued that...\""
+    ],
+    "correct": 0,
+    "explanation": "Dạng bài balanced không hỏi ý kiến cá nhân nên tránh dùng xưng ngôi trực tiếp như \"In my personal view, I strongly believe...\"."
+  },
+  {
+    "q": "Điền từ vào chỗ trống cho mẫu câu Thesis Statement: \"While this trend has some obvious drawbacks, I believe that its benefits are far more [......].\"",
+    "options": [
+      "pronounced / glaring / significant",
+      "invisible",
+      "negative",
+      "temporary"
+    ],
+    "correct": 0,
+    "explanation": "Tính từ \"pronounced\" (rõ rệt), \"glaring\" (nổi bật) hoặc \"significant\" thể hiện sự vượt trội của lợi ích."
+  },
+  {
+    "q": "Chọn từ/cụm từ thích hợp điền vào chỗ trống:\n\"This essay will [......] both the advantages and disadvantages of this phenomenon before a conclusion is reached.\"",
+    "options": [
+      "ignore",
+      "examine / analyze",
+      "create",
+      "eliminate"
+    ],
+    "correct": 1,
+    "explanation": "Động từ \"examine\" hoặc \"analyze\" dùng chuẩn xác trong Thesis Statement bài Balanced essay."
+  },
+  {
+    "q": "Chọn từ/cụm từ thích hợp điền vào chỗ trống:\n\"On the one hand, it is undeniable that this development [......] several distinct advantages to individuals.\"",
+    "options": [
+      "confers / offers / brings",
+      "suffers",
+      "destroys",
+      "prevents"
+    ],
+    "correct": 0,
+    "explanation": "Động từ \"confers\" (mang lại) đi với lợi ích: \"confers benefits to somebody\"."
+  },
+  {
+    "q": "Chọn từ/cụm từ thích hợp điền vào chỗ trống:\n\"On the other hand, the aforementioned benefits [......] into insignificance when compared to the potential drawbacks.\"",
+    "options": [
+      "grow",
+      "turn",
+      "pale",
+      "look"
+    ],
+    "correct": 2,
+    "explanation": "Cụm thành ngữ học thuật: \"pale into insignificance\" (mờ nhạt/không đáng kể)."
+  },
+  {
+    "q": "Cụm từ \"pale into insignificance\" trong câu Topic Sentence đoạn Thân bài có nghĩa là gì?",
+    "options": [
+      "Trở nên vô cùng quan trọng và nổi bật.",
+      "Biến mất hoàn toàn không còn vết tích.",
+      "Gia tăng gấp đôi về mặt ảnh hưởng.",
+      "Trở nên mờ nhạt / không đáng kể khi so sánh với cái khác."
+    ],
+    "correct": 3,
+    "explanation": "\"Pale into insignificance\" diễn tả sự mờ nhạt, nhỏ bé khi đặt cạnh yếu tố khác."
+  },
+  {
+    "q": "Chọn từ/cụm từ thích hợp điền vào chỗ trống:\n\"Foremost among the advantages is option A. [......] to this, another benefit is option B.\"",
+    "options": [
+      "In addition",
+      "On the contrary",
+      "In contrast",
+      "As a consequence"
+    ],
+    "correct": 0,
+    "explanation": "Cụm \"In addition to this\" dùng để bổ sung ưu điểm thứ hai."
+  },
+  {
+    "q": "Chọn từ/cụm từ thích hợp điền vào chỗ trống:\n\"Chief among the drawbacks is that this trend could give [......] to serious environmental degradation.\"",
+    "options": [
+      "way",
+      "hand",
+      "rise",
+      "light"
+    ],
+    "correct": 2,
+    "explanation": "Cấu trúc \"give rise to something\" có nghĩa là gây ra/dẫn đến cái gì."
+  },
+  {
+    "q": "Chọn từ/cụm từ thích hợp điền vào chỗ trống:\n\"This is exemplified by the fact that modern public transport systems [......] traffic congestion in major cities.\"",
+    "options": [
+      "worsen",
+      "alleviate / mitigate",
+      "increase",
+      "cause"
+    ],
+    "correct": 1,
+    "explanation": "Động từ \"alleviate\" hoặc \"mitigate\" có nghĩa là giảm nhẹ (ùn tắc giao thông)."
+  },
+  {
+    "q": "Chọn từ/cụm từ thích hợp điền vào chỗ trống:\n\"Although there are some minor merits, I hold the view that the negative repercussions predominantly [......] the positive ones.\"",
+    "options": [
+      "equal",
+      "fail",
+      "decrease",
+      "outweigh / surpass"
+    ],
+    "correct": 3,
+    "explanation": "Động từ \"outweigh\" hoặc \"surpass\" mang nghĩa áp đảo/vượt trội hơn."
+  },
+  {
+    "q": "Chọn từ/cụm từ thích hợp điền vào chỗ trống:\n\"In conclusion, while there are valid points on both sides, it is clear that this trend possesses both [......] and limitations.\"",
+    "options": [
+      "merits",
+      "mistakes",
+      "problems",
+      "solutions"
+    ],
+    "correct": 0,
+    "explanation": "Cặp từ đối lập song song: \"merits and limitations\" (ưu điểm và hạn chế)."
+  },
+  {
+    "q": "Từ nào sau đây KHÔNG phải là từ đồng nghĩa của \"Advantage\"?",
+    "options": [
+      "Merit",
+      "Upside",
+      "Benefit",
+      "Drawback"
+    ],
+    "correct": 3,
+    "explanation": "\"Drawback\" là nhược điểm, trái ngược với \"Advantage\"."
+  },
+  {
+    "q": "Nhóm từ nào sau đây gồm toàn các từ đồng nghĩa nâng cao của \"Disadvantage\"?",
+    "options": [
+      "Upsides, merits, favorable points",
+      "Demerits, limitations, downsides, drawbacks",
+      "Solutions, measures, steps",
+      "Causes, factors, reasons"
+    ],
+    "correct": 1,
+    "explanation": "Demerits, limitations, downsides, drawbacks đều là từ đồng nghĩa của Disadvantage."
+  },
+  {
+    "q": "Cụm từ \"There are several [......] merits to this approach\" sử dụng tính từ nào để nhấn mạnh sự rõ ràng/nổi bật?",
+    "options": [
+      "hidden",
+      "dangerous",
+      "negative",
+      "distinct / clear"
+    ],
+    "correct": 3,
+    "explanation": "\"Distinct merits\" hoặc \"clear merits\" mang nghĩa những ưu điểm rõ rệt."
+  },
+  {
+    "q": "Điền giới từ thích hợp vào cụm từ: \"This policy works [......] people's advantage.\"",
+    "options": [
+      "to",
+      "with",
+      "from",
+      "against"
+    ],
+    "correct": 0,
+    "explanation": "Cụm thành ngữ: \"work to someone's advantage\" (có lợi cho ai)."
+  },
+  {
+    "q": "Từ \"shortcoming\" hoặc \"demerit\" đồng nghĩa với từ nào sau đây?",
+    "options": [
+      "Advantage",
+      "Solution",
+      "Disadvantage / Weakness",
+      "Progress"
+    ],
+    "correct": 2,
+    "explanation": "\"Shortcoming\" là khuyết điểm / nhược điểm."
+  },
+  {
+    "q": "Cụm thành ngữ \"A double-edged sword\" thường được dùng trong bài luận Pros and Cons để miêu tả điều gì?",
+    "options": [
+      "Một giải pháp vô cùng hoàn hảo không có tì vết.",
+      "Một hiện tượng vừa có mặt lợi vừa có mặt hại (con dao 2 lưỡi).",
+      "Một hậu quả tiêu cực kéo dài nhiều thập kỷ.",
+      "Một nguyên nhân dẫn đến suy thoái kinh tế."
+    ],
+    "correct": 1,
+    "explanation": "\"A double-edged sword\" (con dao 2 lưỡi) dùng chỉ sự việc vừa có lợi vừa có hại."
+  },
+  {
+    "q": "Cụm từ \"A major selling point\" trong ngữ cảnh bài luận Pros and Cons có nghĩa là gì?",
+    "options": [
+      "Điểm bán hàng rầm rộ tại siêu thị.",
+      "Một nhược điểm nghiêm trọng khiến người khác bỏ cuộc.",
+      "Một địa điểm mua sắm đắt đỏ.",
+      "Một ưu điểm nổi bật / điểm cộng lớn thu hút người khác."
+    ],
+    "correct": 3,
+    "explanation": "\"A major selling point\" mang nghĩa một điểm cộng lớn / ưu điểm nổi bật."
+  },
+  {
+    "q": "Cụm từ \"mitigate adverse effects\" được dùng khi muốn diễn đạt ý gì?",
+    "options": [
+      "Làm gia tăng các tác động tiêu cực.",
+      "Giảm nhẹ / xoa dịu các tác động bất lợi.",
+      "Tạo ra thêm nhiều lợi ích mới.",
+      "Bỏ qua hoàn toàn các hậu quả."
+    ],
+    "correct": 1,
+    "explanation": "\"Mitigate adverse effects\" có nghĩa là giảm nhẹ các tác động tiêu cực."
+  },
+  {
+    "q": "Trong các chủ đề xã hội, cụm từ \"erosion of traditional values\" thường được xếp vào nhóm nào?",
+    "options": [
+      "An advantage (Ưu điểm)",
+      "A solution (Giải pháp)",
+      "A drawback / downside (Nhược điểm / Hậu quả tiêu cực)",
+      "A cause (Nguyên nhân)"
+    ],
+    "correct": 2,
+    "explanation": "\"Erosion of traditional values\" (sự suy thoái giá trị truyền thống) là một nhược điểm/hậu quả tiêu cực."
+  },
+  {
+    "q": "Khi nói \"The merits of online learning are overshadowed by its demerits\", câu này có nghĩa là gì?",
+    "options": [
+      "Các ưu điểm của việc học trực tuyến áp đảo hoàn toàn các nhược điểm.",
+      "Học trực tuyến không có ưu điểm cũng không có nhược điểm.",
+      "Các ưu điểm của học trực tuyến bị che khuất / làm mờ bởi các nhược điểm của nó.",
+      "Việc học trực tuyến là giải pháp duy nhất cho giáo dục hiện đại."
+    ],
+    "correct": 2,
+    "explanation": "\"Overshadowed by demerits\" có nghĩa là bị nhược điểm che lấp / làm mờ."
+  }
+];
+</script>
+
+<script>
+(function () {
+  var LETTERS = ["A", "B", "C", "D"];
+  var $ = function (id) { return document.getElementById(id); };
+
+  var screens = { start: $("screen-start"), quiz: $("screen-quiz"), result: $("screen-result") };
+  var nameInput = $("student-name");
+  var startBtn = $("start-btn");
+  var nextBtn = $("next-btn");
+  var feedback = $("feedback");
+  var optionsBox = $("options");
+
+  var order = [];       // shuffled indices into QUESTIONS
+  var pos = 0;          // position in the shuffled order
+  var score = 0;
+  var answered = false;
+  var studentName = "";
+
+  // Fisher–Yates shuffle (returns a new array)
+  function shuffle(list) {
+    var a = list.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function newRound() {
+    order = shuffle(QUESTIONS.map(function (_, i) { return i; }));
+    pos = 0;
+    score = 0;
+    answered = false;
+  }
+
+  function show(name) {
+    Object.keys(screens).forEach(function (k) { screens[k].hidden = (k !== name); });
+    window.scrollTo(0, 0);
+  }
+
+  function syncStartButton() {
+    startBtn.disabled = nameInput.value.trim().length === 0;
+  }
+
+  function setBar(done) {
+    $("bar-fill").style.width = (done / QUESTIONS.length * 100) + "%";
+  }
+
+  function renderQuestion() {
+    var item = QUESTIONS[order[pos]];
+    answered = false;
+
+    $("counter").textContent = "Câu " + (pos + 1) + " / " + QUESTIONS.length;
+    $("who").textContent = studentName;
+    $("question").textContent = item.q;
+    setBar(pos);
+
+    optionsBox.textContent = "";
+    item.options.forEach(function (text, i) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "opt";
+
+      var letter = document.createElement("span");
+      letter.className = "letter";
+      letter.textContent = LETTERS[i];
+
+      var txt = document.createElement("span");
+      txt.className = "txt";
+      txt.appendChild(document.createTextNode(text));
+
+      btn.appendChild(letter);
+      btn.appendChild(txt);
+      btn.addEventListener("click", function () { choose(i); });
+      optionsBox.appendChild(btn);
+    });
+
+    feedback.hidden = true;
+    feedback.textContent = "";
+    feedback.className = "feedback";
+    nextBtn.hidden = true;
+    nextBtn.textContent = (pos === QUESTIONS.length - 1) ? "Xem kết quả" : "Câu tiếp theo";
+  }
+
+  function addTag(btn, label) {
+    var tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = label;
+    btn.querySelector(".txt").appendChild(tag);
+  }
+
+  function choose(i) {
+    if (answered) return;
+    answered = true;
+
+    var item = QUESTIONS[order[pos]];
+    var buttons = optionsBox.querySelectorAll(".opt");
+    var isRight = (i === item.correct);
+
+    buttons.forEach(function (b) { b.disabled = true; });
+    setBar(pos + 1);
+
+    var verdict = document.createElement("p");
+    verdict.className = "verdict";
+
+    if (isRight) {
+      score++;
+      buttons[i].classList.add("is-correct");
+      addTag(buttons[i], "Đáp án đúng");
+      feedback.className = "feedback ok";
+      verdict.textContent = "Chính xác! Chúc mừng bạn!";
+      feedback.appendChild(verdict);
+    } else {
+      buttons[i].classList.add("is-wrong");
+      addTag(buttons[i], "Bạn đã chọn");
+      buttons[item.correct].classList.add("is-correct");
+      addTag(buttons[item.correct], "Đáp án đúng");
+      feedback.className = "feedback no";
+      verdict.textContent = "Chưa đúng. Đáp án đúng là " + LETTERS[item.correct] + ".";
+      var why = document.createElement("p");
+      why.className = "why";
+      why.textContent = item.explanation;
+      feedback.appendChild(verdict);
+      feedback.appendChild(why);
+    }
+
+    feedback.hidden = false;
+    nextBtn.hidden = false;
+    nextBtn.focus();
+  }
+
+  function showResult() {
+    $("result-name").textContent = studentName;
+    $("result-score").textContent = "Số câu đúng: " + score + " / " + QUESTIONS.length;
+    $("result-fill").style.width = (score / QUESTIONS.length * 100) + "%";
+    show("result");
+  }
+
+  $("start-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var value = nameInput.value.trim();
+    if (!value) return;
+    studentName = value;
+    renderQuestion();
+    show("quiz");
+  });
+
+  nameInput.addEventListener("input", syncStartButton);
+
+  nextBtn.addEventListener("click", function () {
+    pos++;
+    if (pos >= QUESTIONS.length) {
+      showResult();
+    } else {
+      renderQuestion();
+      window.scrollTo(0, 0);
+    }
+  });
+
+  $("restart").addEventListener("click", function () {
+    newRound();
+    syncStartButton();
+    show("start");
+    nameInput.focus();
+  });
+
+  newRound();
+  syncStartButton();
+})();
+</script>
+
+</body></html>
